@@ -1,5 +1,7 @@
 # Panorama bíblico interativo
 
+**Navegação** · [Como executar](#como-executar) · [Exemplo de uso](#exemplo-de-uso) · [Limitações](#limitações) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
+
 Biblioteca dos 66 livros, classificação, autoria tradicional, contexto, linha do tempo e mapas conceituais.
 
 ## Como executar
@@ -31,3 +33,9 @@ As fichas são introdutórias e a classificação por período é didática. A a
 A interface usa React e TypeScript, com Vite para desenvolvimento e build. A lógica do domínio fica em módulos de `src/`, separados da interface, e os testes em `tests/`. Os dados pessoais dos recursos que exigem persistência usam armazenamento local do navegador. A concordância possui API FastAPI e índice local em `backend/`.
 
 As fontes e licenças estão em [docs/FONTES.md](docs/FONTES.md). A licença do código está em [LICENSE](LICENSE). O fluxo em `.github/workflows/ci.yml` executa testes e build em pushes e pull requests.
+
+## Código e roteiro de estudo
+
+Como incluir um filtro sem misturar classificação e lógica de apresentação? O [guia de engenharia reversa](docs/ENGENHARIA_REVERSA.md) reúne o mapa dos módulos e uma pergunta técnica baseada no projeto.
+
+Mantido por [João Junior](https://github.com/juniordev830).
