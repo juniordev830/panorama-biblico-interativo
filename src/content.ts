@@ -5,6 +5,18 @@ export function bookFromSearch(search: string): string {
   return books.find(book => book.code === code)?.code ?? 'GN';
 }
 
+export function bookPageUrl(href: string, displayedCode?: string): string {
+  const url = new URL(href);
+  if (displayedCode) {
+    if (url.searchParams.getAll('livro').length !== 1 || url.searchParams.get('livro') !== displayedCode) {
+      url.searchParams.set('livro', displayedCode);
+    }
+  } else if (url.searchParams.has('livro')) {
+    url.searchParams.delete('livro');
+  }
+  return url.href;
+}
+
 export const periods = [
   { id: 'origens', name: 'Origens e patriarcas', time: 'Cronologia debatida', event: 'Chamado de Abraão',
     evidence: 'Narrativa bíblica', reference: 'Gênesis 12:1–9', detail: 'O chamado introduz terra, descendência e bênção como temas da narrativa.',
