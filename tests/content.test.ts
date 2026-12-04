@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bookFromSearch, filterBooks, genres, library, periods } from '../src/content.ts';
+import { bookFromSearch, bookPageUrl, filterBooks, genres, library, periods } from '../src/content.ts';
 
 test('links aceitam códigos do cânon e usam Gênesis como padrão', () => {
   assert.equal(bookFromSearch('?livro=jo'), 'JO');
@@ -8,6 +8,20 @@ test('links aceitam códigos do cânon e usam Gênesis como padrão', () => {
   assert.equal(bookFromSearch(''), 'GN');
 });
 
+test('o endereço abre a ficha exibida e mantém parâmetros e âncora', () => {
+  const base = 'https://example.test/panorama/?tema=fe&livro=gn&livro=EX#biblioteca';
+  const shown = filterBooks('NT', '', '', 'joao')[0];
+  const url = new URL(bookPageUrl(base, shown.code));
+  assert.equal(bookFromSearch(url.search), shown.code);
+  assert.deepEqual(url.searchParams.getAll('livro'), [shown.code]);
+  assert.equal(url.searchParams.get('tema'), 'fe');
+  assert.equal(url.hash, '#biblioteca');
+  assert.equal(bookPageUrl(url.href, shown.code), url.href);
+});
+test('sem resultados, o endereço não continua apontando à ficha anterior', () => {
+  const base = 'https://example.test/?tema=fe&livro=JO#biblioteca';
+  assert.equal(bookPageUrl(base, undefined), 'https://example.test/?tema=fe#biblioteca');
+});
 test('os 66 livros têm ficha, autoria, contexto e classe', () => {
   assert.equal(library.length, 66);
   assert.equal(new Set(library.map(item => item.code)).size, 66);
