@@ -24,7 +24,7 @@ npm run build
 
 O endereço acompanha a ficha em exibição, inclusive ao filtrar os livros. Copie-o para abrir a mesma ficha em outra aba. Os filtros em si não são compartilhados.
 
-Selecione um período e filtre os livros para examinar suas fichas.
+Selecione um período e filtre os livros para examinar suas fichas. Use **Limpar filtros** para voltar à biblioteca completa e retomar a busca.
 
 ## Limitações
 
