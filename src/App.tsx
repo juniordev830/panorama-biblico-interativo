@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { bookFromSearch, bookPageUrl, filterBooks, genres, library, periods } from './content.ts';
 
 export default function App() {
@@ -12,6 +12,16 @@ export default function App() {
   const filtered = filterBooks(testament, genre, period, query);
   const book = filtered.find(item => item.code === selected) ?? filtered[0];
   const displayedCode = book?.code;
+  const searchInput = useRef<HTMLInputElement>(null);
+  const hasFilters = Boolean(testament || genre || period || query);
+
+  function clearFilters() {
+    setTestament('');
+    setGenre('');
+    setPeriod('');
+    setQuery('');
+    searchInput.current?.focus();
+  }
 
   useEffect(() => {
     const href = window.location.href;
@@ -41,7 +51,7 @@ export default function App() {
     <section className="panel stack" id="biblioteca" tabIndex={-1}>
       <div className="row between"><h2>Biblioteca dos 66 livros</h2><small role="status">{filtered.length} de {library.length} livros</small></div>
       <div className="two collapse">
-        <label>Busca por livro ou tema<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Filipenses" /></label>
+        <label>Busca por livro ou tema<input ref={searchInput} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Filipenses" /></label>
         <label>Testamento<select value={testament} onChange={e => setTestament(e.target.value)}>
           <option value="">Ambos</option><option value="AT">Antigo</option><option value="NT">Novo</option>
         </select></label>
@@ -50,6 +60,7 @@ export default function App() {
         <label>Período de estudo<select value={period} onChange={e => setPeriod(e.target.value)}><option value="">Todos os períodos</option>
           {periods.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
+      {hasFilters && <div><button type="button" onClick={clearFilters}>Limpar filtros</button></div>}
       {!book ? <p className="muted">Nenhum livro corresponde aos filtros.</p> : <div className="split book-detail">
         <article className="subtle stack" aria-label="Ficha do livro">
           <div><h3>{book.name}</h3><div className="tags"><span className="tag">{book.genre}</span>
