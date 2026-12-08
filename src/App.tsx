@@ -12,6 +12,7 @@ export default function App() {
   const filtered = filterBooks(testament, genre, period, query);
   const book = filtered.find(item => item.code === selected) ?? filtered[0];
   const displayedCode = book?.code;
+  const librarySection = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const hasFilters = Boolean(testament || genre || period || query);
 
@@ -21,6 +22,14 @@ export default function App() {
     setPeriod('');
     setQuery('');
     searchInput.current?.focus();
+  }
+
+  function filterByTimeline() {
+    setPeriod(point.id);
+    setQuery('');
+    setGenre('');
+    setTestament('');
+    librarySection.current?.focus();
   }
 
   useEffect(() => {
@@ -39,7 +48,7 @@ export default function App() {
         <article className="subtle stack">
           <div><span className="tag">{point.evidence}</span> <span className="tag">{point.time}</span></div>
           <div><h3>{point.event}</h3><p>{point.detail}</p><small>{point.reference}</small></div>
-          <div><button onClick={() => { setPeriod(point.id); setQuery(''); setGenre(''); setTestament(''); }}>Filtrar livros deste período</button></div>
+          <div><button onClick={filterByTimeline}>Filtrar livros deste período</button></div>
         </article>
         <div className="subtle stack">
           <h3>Mapa conceitual do período</h3>
@@ -48,8 +57,8 @@ export default function App() {
         </div>
       </div>
     </section>
-    <section className="panel stack" id="biblioteca" tabIndex={-1}>
-      <div className="row between"><h2>Biblioteca dos 66 livros</h2><small role="status">{filtered.length} de {library.length} livros</small></div>
+    <section className="panel stack" id="biblioteca" ref={librarySection} tabIndex={-1} aria-labelledby="biblioteca-titulo">
+      <div className="row between"><h2 id="biblioteca-titulo">Biblioteca dos 66 livros</h2><small role="status">{filtered.length} de {library.length} livros</small></div>
       <div className="two collapse">
         <label>Busca por livro ou tema<input ref={searchInput} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Filipenses" /></label>
         <label>Testamento<select value={testament} onChange={e => setTestament(e.target.value)}>
