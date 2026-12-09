@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { bookFromSearch, bookPageUrl, filterBooks, genres, library, periods } from './content.ts';
 
+function replaceBookAddress(displayedCode?: string) {
+  const href = window.location.href;
+  const updated = bookPageUrl(href, displayedCode);
+  if (updated !== href) window.history.replaceState(window.history.state, '', updated);
+}
+
 export default function App() {
   const [testament, setTestament] = useState('');
   const [genre, setGenre] = useState('');
@@ -16,12 +22,25 @@ export default function App() {
   const searchInput = useRef<HTMLInputElement>(null);
   const hasFilters = Boolean(testament || genre || period || query);
 
-  function clearFilters() {
+  function resetFilters() {
     setTestament('');
     setGenre('');
     setPeriod('');
     setQuery('');
+  }
+
+  function clearFilters() {
+    resetFilters();
     searchInput.current?.focus();
+  }
+
+  function openBook(code: string) {
+    if (code !== displayedCode) {
+      const href = window.location.href;
+      const updated = bookPageUrl(href, code);
+      if (updated !== href) window.history.pushState(window.history.state, '', updated);
+    }
+    setSelected(code);
   }
 
   function filterByTimeline() {
@@ -33,10 +52,28 @@ export default function App() {
   }
 
   useEffect(() => {
-    const href = window.location.href;
-    const updated = bookPageUrl(href, displayedCode);
-    if (updated !== href) window.history.replaceState(window.history.state, '', updated);
+    replaceBookAddress(displayedCode);
   }, [displayedCode]);
+
+  useEffect(() => {
+    function goToHistoryBook() {
+      const { search } = window.location;
+      if (!new URLSearchParams(search).has('livro')) {
+        // An anchor entry created with no results did not record a book.
+        replaceBookAddress(displayedCode);
+        return;
+      }
+      const code = bookFromSearch(search);
+      if (code === displayedCode) return;
+      if (!filterBooks(testament, genre, period, query).some(item => item.code === code)) {
+        resetFilters();
+      }
+      setSelected(code);
+    }
+
+    window.addEventListener('popstate', goToHistoryBook);
+    return () => window.removeEventListener('popstate', goToHistoryBook);
+  }, [displayedCode, testament, genre, period, query]);
 
   return <div className="stack">
     <section className="panel stack" id="linha-do-tempo" tabIndex={-1}>
@@ -80,7 +117,7 @@ export default function App() {
           <p><strong>Temas em destaque.</strong> {book.focus}</p>
         </article>
         <ul className="list book-nav" aria-label="Livros encontrados">{filtered.map(item => <li key={item.code}>
-          <button className="selection" onClick={() => setSelected(item.code)} aria-pressed={item.code === book.code}>{item.name}</button>
+          <button className="selection" onClick={() => openBook(item.code)} aria-pressed={item.code === book.code}>{item.name}</button>
         </li>)}</ul>
       </div>}
       <details>
