@@ -97,7 +97,7 @@ export default function App() {
     <section className="panel stack" id="biblioteca" ref={librarySection} tabIndex={-1} aria-labelledby="biblioteca-titulo">
       <div className="row between"><h2 id="biblioteca-titulo">Biblioteca dos 66 livros</h2><small role="status">{filtered.length} de {library.length} livros</small></div>
       <div className="two collapse">
-        <label>Busca por livro ou tema<input ref={searchInput} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Filipenses" /></label>
+        <label>Busca por livro e temas<input ref={searchInput} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ex.: Filipenses alegria" /></label>
         <label>Testamento<select value={testament} onChange={e => setTestament(e.target.value)}>
           <option value="">Ambos</option><option value="AT">Antigo</option><option value="NT">Novo</option>
         </select></label>
