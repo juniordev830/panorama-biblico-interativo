@@ -136,7 +136,12 @@ export type Book = typeof library[number];
 
 export function filterBooks(testament: string, genre: string, period: string, query: string) {
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}+/gu, '').toLocaleLowerCase('pt-BR');
-  const term = normalize(query).trim();
-  return library.filter(book => (!testament || book.testament === testament) && (!genre || book.genre === genre)
-    && (!period || book.period === period) && (!term || normalize(book.name + ' ' + book.focus).includes(term)));
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  return library.filter(book => {
+    if ((testament && book.testament !== testament) || (genre && book.genre !== genre)
+        || (period && book.period !== period)) return false;
+    if (!terms.length) return true;
+    const searchable = normalize(book.name + ' ' + book.focus);
+    return terms.every(term => searchable.includes(term));
+  });
 }

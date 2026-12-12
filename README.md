@@ -26,6 +26,8 @@ O endereço acompanha a ficha em exibição, inclusive ao filtrar os livros. Cop
 
 Selecione um período e filtre os livros para examinar suas fichas. Use **Limpar filtros** para voltar à biblioteca completa e retomar a busca.
 
+Na busca, combine o nome do livro com um ou mais temas, como `Filipenses alegria`. Todos os termos devem aparecer no nome ou nos temas da ficha, em qualquer ordem e sem depender de acentos. A busca também respeita os filtros de testamento, classe e período.
+
 ## Limitações
 
 As fichas são introdutórias e a classificação por período é didática. A autoria e datação de algumas obras são debatidas.

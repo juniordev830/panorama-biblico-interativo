@@ -46,3 +46,12 @@ test('períodos têm evento, referência e mapa de conceitos, com histórico e n
   assert.equal(periods.find(item => item.id === 'exilio')?.evidence, 'Evento histórico');
   assert.equal(periods.find(item => item.id === 'origens')?.evidence, 'Narrativa bíblica');
 });
+
+test('busca combina todos os termos em qualquer ordem, no nome e nos temas', () => {
+  const buscar = (termo: string) => filterBooks('NT', 'Evangelhos', 'jesus', termo).map(book => book.code);
+  assert.deepEqual(buscar('joao   fé'), ['JO']);
+  assert.deepEqual(buscar('FE\tJOÃO'), ['JO']);
+  assert.deepEqual(buscar('joao fé marco-inexistente'), []);
+  assert.deepEqual(buscar('   \t'), buscar(''));
+  assert.deepEqual(filterBooks('AT', 'Evangelhos', 'jesus', 'joao fé'), []);
+});
