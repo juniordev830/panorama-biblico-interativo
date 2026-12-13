@@ -98,6 +98,33 @@ try {
   await page.goBack();
   await page.waitForURL(url => url.searchParams.get('livro') === 'GN' && url.hash === '#biblioteca');
   assert.equal(new URL(page.url()).searchParams.get('tema'), 'teste');
+  await page.goto(origin + '/?livro=GN');
+  const navegacao = page.getByRole('navigation', { name: 'Navegar entre livros encontrados' });
+  const anteriorLivro = navegacao.getByRole('button', { name: 'Livro anterior' });
+  const proximoLivro = navegacao.getByRole('button', { name: 'Próximo livro' });
+  await proximoLivro.waitFor();
+  assert(await anteriorLivro.isDisabled(), 'Gênesis não tem ficha anterior');
+  await testamento.selectOption('NT');
+  const encontrados = lista.getByRole('button');
+  const primeiroNT = await encontrados.first().textContent();
+  const segundoNT = await encontrados.nth(1).textContent();
+  await ficha.getByRole('heading', { name: primeiroNT, exact: true }).waitFor();
+  assert(await anteriorLivro.isDisabled());
+  await proximoLivro.press('Enter');
+  await ficha.getByRole('heading', { name: segundoNT, exact: true }).waitFor();
+  assert.equal(await testamento.inputValue(), 'NT');
+  await page.goBack();
+  await ficha.getByRole('heading', { name: primeiroNT, exact: true }).waitFor();
+  await encontrados.last().click();
+  assert(await proximoLivro.isDisabled(), 'a última ficha não tem próxima');
+  await anteriorLivro.click();
+  const penultimo = await encontrados.nth((await encontrados.count()) - 2).textContent();
+  await ficha.getByRole('heading', { name: penultimo, exact: true }).waitFor();
+  await busca.fill('Apocalipse');
+  await ficha.getByRole('heading', { name: 'Apocalipse', exact: true }).waitFor();
+  assert(await anteriorLivro.isDisabled());
+  assert(await proximoLivro.isDisabled());
+
   console.log('Histórico: URL inicial sem entrada extra, voltar/avançar, filtros, âncora e saída nativa verificados.');
 } finally {
   try { await browser?.close(); } finally { await web.close(); }
