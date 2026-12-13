@@ -18,6 +18,9 @@ export default function App() {
   const filtered = filterBooks(testament, genre, period, query);
   const book = filtered.find(item => item.code === selected) ?? filtered[0];
   const displayedCode = book?.code;
+  const displayedIndex = filtered.findIndex(item => item.code === displayedCode);
+  const previousBook = filtered[displayedIndex - 1];
+  const nextBook = filtered[displayedIndex + 1];
   const librarySection = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const hasFilters = Boolean(testament || genre || period || query);
@@ -109,12 +112,18 @@ export default function App() {
       {hasFilters && <div><button type="button" onClick={clearFilters}>Limpar filtros</button></div>}
       {!book ? <p className="muted">Nenhum livro corresponde aos filtros.</p> : <div className="split book-detail">
         <article className="subtle stack" aria-label="Ficha do livro">
-          <div><h3>{book.name}</h3><div className="tags"><span className="tag">{book.genre}</span>
+          <div><h3 aria-live="polite">{book.name}</h3><div className="tags"><span className="tag">{book.genre}</span>
             <span className="tag">{book.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</span>
             <span className="tag">{book.chapters} capítulo(s)</span></div></div>
           <p><strong>Atribuição e autoria.</strong> {book.author}</p>
           <p><strong>Contexto histórico e literário.</strong> {book.context}</p>
           <p><strong>Temas em destaque.</strong> {book.focus}</p>
+          <nav className="row" aria-label="Navegar entre livros encontrados">
+            <button type="button" disabled={!previousBook}
+              onClick={() => { if (previousBook) openBook(previousBook.code); }}>Livro anterior</button>
+            <button type="button" disabled={!nextBook}
+              onClick={() => { if (nextBook) openBook(nextBook.code); }}>Próximo livro</button>
+          </nav>
         </article>
         <ul className="list book-nav" aria-label="Livros encontrados">{filtered.map(item => <li key={item.code}>
           <button className="selection" onClick={() => openBook(item.code)} aria-pressed={item.code === book.code}>{item.name}</button>
