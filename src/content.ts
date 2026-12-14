@@ -134,14 +134,17 @@ const details: Entry[] = blocks.flatMap(([genre, block]) => block.trim().split('
 export const library = books.map(book => ({ ...details.find(item => item.code === book.code)!, ...book }));
 export type Book = typeof library[number];
 
-export function filterBooks(testament: string, genre: string, period: string, query: string) {
+export type BookOrder = "canonical" | "alphabetical";
+
+export function filterBooks(testament: string, genre: string, period: string, query: string, order: BookOrder = "canonical") {
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}+/gu, '').toLocaleLowerCase('pt-BR');
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  return library.filter(book => {
+  const matching = library.filter(book => {
     if ((testament && book.testament !== testament) || (genre && book.genre !== genre)
         || (period && book.period !== period)) return false;
     if (!terms.length) return true;
     const searchable = normalize(book.name + ' ' + book.focus);
     return terms.every(term => searchable.includes(term));
   });
+  return order === "alphabetical" ? matching.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')) : matching;
 }

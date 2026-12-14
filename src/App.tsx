@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { bookFromSearch, bookPageUrl, filterBooks, genres, library, periods } from './content.ts';
+import type { BookOrder } from './content.ts';
 
 function replaceBookAddress(displayedCode?: string) {
   const href = window.location.href;
@@ -12,10 +13,11 @@ export default function App() {
   const [genre, setGenre] = useState('');
   const [period, setPeriod] = useState('');
   const [query, setQuery] = useState('');
+  const [order, setOrder] = useState<BookOrder>('canonical');
   const [selected, setSelected] = useState(() => bookFromSearch(window.location.search));
   const [timeline, setTimeline] = useState<string>(periods[0].id);
   const point = periods.find(item => item.id === timeline)!;
-  const filtered = filterBooks(testament, genre, period, query);
+  const filtered = filterBooks(testament, genre, period, query, order);
   const book = filtered.find(item => item.code === selected) ?? filtered[0];
   const displayedCode = book?.code;
   const displayedIndex = filtered.findIndex(item => item.code === displayedCode);
@@ -109,6 +111,12 @@ export default function App() {
         <label>Período de estudo<select value={period} onChange={e => setPeriod(e.target.value)}><option value="">Todos os períodos</option>
           {periods.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       </div>
+      <label>Ordem dos livros<select value={order} onChange={event => {
+        if (displayedCode) setSelected(displayedCode);
+        setOrder(event.target.value === 'alphabetical' ? 'alphabetical' : 'canonical');
+      }}>
+        <option value="canonical">Ordem bíblica</option><option value="alphabetical">Ordem alfabética</option>
+      </select></label>
       {hasFilters && <div><button type="button" onClick={clearFilters}>Limpar filtros</button></div>}
       {!book ? <p className="muted">Nenhum livro corresponde aos filtros.</p> : <div className="split book-detail">
         <article className="subtle stack" aria-label="Ficha do livro">
