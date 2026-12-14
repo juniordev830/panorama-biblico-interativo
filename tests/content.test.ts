@@ -55,3 +55,11 @@ test('busca combina todos os termos em qualquer ordem, no nome e nos temas', () 
   assert.deepEqual(buscar('   \t'), buscar(''));
   assert.deepEqual(filterBooks('AT', 'Evangelhos', 'jesus', 'joao fé'), []);
 });
+
+test('ordenação alfabética em português preserva os filtros e não altera a ordem canônica', () => {
+  const canon = filterBooks('NT', 'Evangelhos', '', '');
+  assert.deepEqual(canon.map(book => book.name), ['Mateus', 'Marcos', 'Lucas', 'João']);
+  const alphabetical = filterBooks('NT', 'Evangelhos', '', '', 'alphabetical');
+  assert.deepEqual(alphabetical.map(book => book.name), ['João', 'Lucas', 'Marcos', 'Mateus']);
+  assert.deepEqual(filterBooks('NT', 'Evangelhos', '', ''), canon);
+});

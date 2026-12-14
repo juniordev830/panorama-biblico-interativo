@@ -22,7 +22,7 @@ npm run build
 
 ## Exemplo de uso
 
-O endereço acompanha a ficha em exibição, inclusive ao filtrar os livros. Copie-o para abrir a mesma ficha em outra aba. Os filtros em si não são compartilhados. Na ficha, use **Livro anterior** e **Próximo livro** para percorrer apenas os livros encontrados, mantendo os filtros ativos.
+O endereço acompanha a ficha em exibição, inclusive ao filtrar os livros. Copie-o para abrir a mesma ficha em outra aba. Os filtros em si não são compartilhados. Na ficha, use **Livro anterior** e **Próximo livro** para percorrer apenas os livros encontrados, mantendo os filtros ativos. Em **Ordem dos livros**, escolha a ordem bíblica (padrão) ou alfabética; a ficha aberta permanece a mesma e os botões seguem a ordem escolhida.
 
 Selecione um período e filtre os livros para examinar suas fichas. Use **Limpar filtros** para voltar à biblioteca completa e retomar a busca.
 
