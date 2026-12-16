@@ -25,6 +25,7 @@ export default function App() {
   const nextBook = filtered[displayedIndex + 1];
   const librarySection = useRef<HTMLElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
+  const bookHeading = useRef<HTMLHeadingElement>(null);
   const hasFilters = Boolean(testament || genre || period || query);
 
   function resetFilters() {
@@ -117,10 +118,13 @@ export default function App() {
       }}>
         <option value="canonical">Ordem bíblica</option><option value="alphabetical">Ordem alfabética</option>
       </select></label>
-      {hasFilters && <div><button type="button" onClick={clearFilters}>Limpar filtros</button></div>}
+      {(hasFilters || book) && <div className="row">
+        {hasFilters && <button type="button" onClick={clearFilters}>Limpar filtros</button>}
+        {book && <button type="button" onClick={() => bookHeading.current?.focus()}>Ir para a ficha atual</button>}
+      </div>}
       {!book ? <p className="muted">Nenhum livro corresponde aos filtros.</p> : <div className="split book-detail">
         <article className="subtle stack" aria-label="Ficha do livro">
-          <div><h3 aria-live="polite">{book.name}</h3><div className="tags"><span className="tag">{book.genre}</span>
+          <div><h3 ref={bookHeading} tabIndex={-1} aria-live="polite">{book.name}</h3><div className="tags"><span className="tag">{book.genre}</span>
             <span className="tag">{book.testament === 'AT' ? 'Antigo Testamento' : 'Novo Testamento'}</span>
             <span className="tag">{book.chapters} capítulo(s)</span></div></div>
           <p><strong>Atribuição e autoria.</strong> {book.author}</p>
