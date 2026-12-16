@@ -124,6 +124,15 @@ try {
   await ficha.getByRole('heading', { name: 'Apocalipse', exact: true }).waitFor();
   assert(await anteriorLivro.isDisabled());
   assert(await proximoLivro.isDisabled());
+  const enderecoDaFicha = page.url();
+  const atalhoFicha = page.getByRole('button', { name: 'Ir para a ficha atual' });
+  await atalhoFicha.press('Enter');
+  assert(await ficha.getByRole('heading', { name: 'Apocalipse' }).evaluate(
+    elemento => elemento === document.activeElement));
+  assert.equal(page.url(), enderecoDaFicha);
+  assert.equal(await busca.inputValue(), 'Apocalipse');
+  await busca.fill('livro inexistente fictício');
+  await atalhoFicha.waitFor({ state: 'hidden' });
 
   console.log('Histórico: URL inicial sem entrada extra, voltar/avançar, filtros, âncora e saída nativa verificados.');
 } finally {

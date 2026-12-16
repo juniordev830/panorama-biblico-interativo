@@ -24,6 +24,8 @@ npm run build
 
 O endereço acompanha a ficha em exibição, inclusive ao filtrar os livros. Copie-o para abrir a mesma ficha em outra aba. Os filtros em si não são compartilhados. Na ficha, use **Livro anterior** e **Próximo livro** para percorrer apenas os livros encontrados, mantendo os filtros ativos. Em **Ordem dos livros**, escolha a ordem bíblica (padrão) ou alfabética; a ficha aberta permanece a mesma e os botões seguem a ordem escolhida.
 
+Após filtrar, use **Ir para a ficha atual** para levar o foco do teclado ao título do livro sem alterar a busca ou o endereço.
+
 Selecione um período e filtre os livros para examinar suas fichas. Use **Limpar filtros** para voltar à biblioteca completa e retomar a busca.
 
 Para um primeiro teste, deixe os filtros no padrão e digite `Filipenses alegria`. A biblioteca mostra **1 de 66 livros**, abre a ficha de **Filipenses** e inclui `livro=FP` no endereço. Abra esse endereço em outra aba para conferir a mesma ficha sem o filtro. Todos os termos devem aparecer no nome ou nos temas da ficha, em qualquer ordem e sem depender de acentos. A busca também respeita os filtros de testamento, classe e período.
