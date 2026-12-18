@@ -34,6 +34,30 @@ Para um primeiro teste, deixe os filtros no padrão e digite `Filipenses alegria
 
 As fichas são introdutórias e a classificação por período é didática. A autoria e datação de algumas obras são debatidas.
 
+## Mapa de arquitetura
+
+<!-- mapa-arquitetura: referencia-2026-12-17 -->
+
+O navegador monta as fichas a partir do catálogo e dos detalhes locais. O endereço guarda a ficha exibida, mas não os filtros atuais.
+
+```mermaid
+flowchart TD
+  subgraph APP["Componentes do projeto"]
+    I("Entrada React<br/>src/main.tsx")
+    A("Fichas, filtros e navegação<br/>src/App.tsx")
+    D("Detalhes e linha do tempo<br/>src/content.ts")
+    C("Catálogo dos livros<br/>src/canon.ts")
+    I -->|"monta a interface"| A
+    A -->|"filtra, ordena e atualiza o endereço"| D
+    D -->|"combina detalhes com os livros"| C
+  end
+  classDef card fill:#f1f3ff,stroke:#8b80ad,color:#222440;
+  class I,A,D,C card;
+  style APP fill:#e4e8fb,stroke:#9b8cba,color:#232642;
+```
+
+Código e dados: [`src/main.tsx`](src/main.tsx) · [`src/App.tsx`](src/App.tsx) · [`src/content.ts`](src/content.ts) · [`src/canon.ts`](src/canon.ts).
+
 ## Arquitetura e fontes
 
 A interface usa React e TypeScript, com Vite para desenvolvimento e build. A lógica do domínio fica em módulos de `src/`, separados da interface, e os testes em `tests/`. O acervo didático está em `src/canon.ts` e é incluído no build estático em `dist/`. A busca e os filtros rodam no navegador sem consultar serviços externos. A ficha aberta é representada no endereço; os filtros são mantidos apenas na sessão da página.
