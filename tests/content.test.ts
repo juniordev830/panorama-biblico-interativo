@@ -63,3 +63,18 @@ test('ordenação alfabética em português preserva os filtros e não altera a 
   assert.deepEqual(alphabetical.map(book => book.name), ['João', 'Lucas', 'Marcos', 'Mateus']);
   assert.deepEqual(filterBooks('NT', 'Evangelhos', '', ''), canon);
 });
+
+test('todos os códigos geram URL independente e restauram exatamente uma ficha', () => {
+  for (const book of library) {
+    const url = new URL(bookPageUrl('https://example.test/?livro=x&livro=y#biblioteca', book.code));
+    assert.deepEqual(url.searchParams.getAll('livro'), [book.code]);
+    assert.equal(bookFromSearch(url.search), book.code);
+  }
+});
+
+test('entrada inválida ou desconhecida não seleciona ficha arbitrária', () => {
+  for (const query of ['?livro=%3Cscript%3E', '?livro=%FF', '?livro=', '?livro=🚲']) {
+    assert.equal(bookFromSearch(query), 'GN');
+  }
+  assert.deepEqual(filterBooks('', '', '', '<script>alert(1)</script>'), []);
+});
