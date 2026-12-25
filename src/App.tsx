@@ -70,7 +70,13 @@ export default function App() {
         return;
       }
       const code = bookFromSearch(search);
-      if (code === displayedCode) return;
+      // Mesmo se a ficha visível já for a mesma por causa dos filtros,
+      // o histórico precisa atualizar a seleção subjacente.
+      if (code === displayedCode) {
+        setSelected(code);
+        replaceBookAddress(code);
+        return;
+      }
       if (!filterBooks(testament, genre, period, query).some(item => item.code === code)) {
         resetFilters();
       }

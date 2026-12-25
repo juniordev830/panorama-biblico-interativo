@@ -134,6 +134,31 @@ try {
   await busca.fill('livro inexistente fictício');
   await atalhoFicha.waitFor({ state: 'hidden' });
 
+  // O histórico pode apontar à mesma ficha que apareceu como fallback
+  // durante o filtro, mas deve atualizar a seleção ao voltar.
+  await page.goto(origin + '/?livro=GN');
+  await lista.getByRole('button', { name: 'Mateus', exact: true }).click();
+  await page.waitForURL(url => url.searchParams.get('livro') === 'MT');
+  await testamento.selectOption('AT');
+  await page.waitForURL(url => url.searchParams.get('livro') === 'GN');
+  await page.goBack();
+  await ficha.getByRole('heading', { name: 'Gênesis', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Limpar filtros' }).click();
+  await ficha.getByRole('heading', { name: 'Gênesis', exact: true }).waitFor();
+
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'Sem rolagem horizontal em ' + width + 'px');
+  }
+  const med = [];
+  for (let i = 0; i < 5; i++) {
+    const start = performance.now();
+    await page.reload();
+    await ficha.getByRole('heading', { name: 'Gênesis', exact: true }).waitFor();
+    med.push(performance.now() - start);
+  }
+  console.log('Mediana de 5 recargas Chromium (ms): ' + med.sort((a,b)=>a-b)[2].toFixed(2));
   console.log('Histórico: URL inicial sem entrada extra, voltar/avançar, filtros, âncora e saída nativa verificados.');
 } finally {
   try { await browser?.close(); } finally { await web.close(); }

@@ -21,3 +21,18 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm audit --audit-level=high
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:browser
+      - name: Distribuição reproduzível e teste do pacote
+        run: |
+          python3 scripts/package.py "$RUNNER_TEMP/panorama-1.zip"
+          python3 scripts/package.py "$RUNNER_TEMP/panorama-2.zip"
+          cmp "$RUNNER_TEMP/panorama-1.zip" "$RUNNER_TEMP/panorama-2.zip"
+          unzip -q "$RUNNER_TEMP/panorama-1.zip" -d "$RUNNER_TEMP/panorama-extracted"
+          cd "$RUNNER_TEMP/panorama-extracted"
+          npm ci
+          npm test
+          npm run build
+          npm run test:browser
+          diff -r "$GITHUB_WORKSPACE/dist" dist
